@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f77131b7b3909040b6c0703c8b86e44, type: 3}
+  m_Name: StorageZone
+  m_EditorClassIdentifier: Assembly-CSharp::FactoryDigitalTwin.Data.ZoneDefinitionSO
+  zoneId: storage
+  displayName: Storage Zone
+  worldFocusPoint: {x: 19.5, y: 1.5, z: -14.5}
+  focusDistance: 15
+  defaultAngle:
+    pitch: 45
+    yaw: 135
+  totalMachines: 6
+  runningMachines: 5
+  idleMachines: 0
+  faultMachines: 1
+  productionRatePcsHr: 360
+  productionDeltaPercent: 0.8
+  temperatureC: 21.5
+  vibrationMmS: 0.05
+  powerKw: 1.8
+  occupancyPercent: 42
+  peakHours: 08:00 - 11:00
+  outputTrend:
+  - 290
+  - 310
+  - 325
+  - 330
+  - 345
+  - 352
+  - 360
+  trendLabels:
+  - 11:00
+  - 11:10
+  - 11:20
+  - 11:30
+  - 11:40
+  - 11:50
+  - 12:00

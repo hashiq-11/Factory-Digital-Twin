@@ -1,0 +1,267 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         xmlns:twin="FactoryDigitalTwin.UI"
+         editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/DigitalTwin.uss" />
+
+    <ui:VisualElement name="root" class="root-container hud-passthrough" picking-mode="Ignore">
+        <!-- 3D-Projected Pins Layer (behind HUD/panels) -->
+        <ui:VisualElement name="world-pins-layer" class="world-pins-layer hud-passthrough" picking-mode="Ignore" />
+
+        <!-- Top HUD -->
+        <ui:VisualElement class="top-hud">
+            <ui:VisualElement class="hud-left">
+                <ui:Button name="btn-home" text="Home" class="hud-btn hud-btn-primary" />
+                <ui:Button name="btn-roof" text="Lift Roof" class="hud-btn" />
+                <ui:Label name="lbl-view-mode" text="OVERVIEW (EXTERIOR)" class="mode-badge" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-right">
+                <ui:Label text="RMB: Orbit  |  Scroll: Zoom" class="axis-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label name="lbl-cctv-toast" text="ON_CameraFeed_CLICK" class="cctv-toast" />
+
+        <!-- Main Facility Tooltip (Overview Mode) -->
+        <ui:VisualElement name="main-tooltip" class="main-tooltip">
+            <ui:Label name="lbl-main-tooltip" text="Smart Factory Facility  |  148 Staff  |  Click 'Lift Roof' or select a Zone" class="main-tooltip-text" />
+        </ui:VisualElement>
+
+        <!-- Middle Panels -->
+        <ui:VisualElement class="content-row hud-passthrough" picking-mode="Ignore">
+            <!-- Factory Overview Panel (Left) -->
+            <ui:VisualElement name="overview-panel" class="dashboard-panel">
+                <ui:VisualElement class="panel-header">
+                    <ui:VisualElement class="panel-title-row">
+                        <ui:VisualElement class="icon-md icon-factory" />
+                        <ui:VisualElement class="status-dot" />
+                        <ui:Label text="Factory Overview" class="panel-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="btn-close-overview" text="✕" class="close-btn" />
+                </ui:VisualElement>
+
+                <!-- KPI Strip -->
+                <ui:VisualElement class="kpi-strip">
+                    <ui:VisualElement class="kpi-cell">
+                        <ui:VisualElement class="icon-md icon-factory kpi-icon" />
+                        <ui:Label name="ov-production-val" text="12,450 pcs" class="kpi-value" />
+                        <ui:Label text="Production" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-cell">
+                        <ui:VisualElement class="icon-md icon-gear kpi-icon" />
+                        <ui:Label name="ov-efficiency-val" text="92%" class="kpi-value" />
+                        <ui:Label text="Efficiency" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-cell">
+                        <ui:VisualElement class="icon-md icon-bolt kpi-icon" />
+                        <ui:Label name="ov-power-val" text="320 kW" class="kpi-value" />
+                        <ui:Label text="Power" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-cell kpi-cell-last">
+                        <ui:VisualElement class="icon-md icon-alert kpi-icon" />
+                        <ui:Label name="ov-alerts-val" text="2" class="kpi-value text-amber" />
+                        <ui:Label text="Active Alerts" class="kpi-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Production Progress -->
+                <ui:VisualElement class="sub-card">
+                    <ui:VisualElement class="sub-card-header">
+                        <ui:Label text="Production Progress" class="sub-card-title" />
+                        <ui:Label name="ov-progress-subtitle" text="Today: 12,450 / 13,000 pcs (96%)" class="sub-card-meta" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="progress-track">
+                        <ui:VisualElement name="ov-progress-fill" class="progress-fill" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Machine Status Donut -->
+                <ui:VisualElement class="sub-card">
+                    <ui:VisualElement class="sub-card-header">
+                        <ui:Label text="Machine Status" class="sub-card-title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="donut-row">
+                        <ui:VisualElement class="donut-wrap">
+                            <twin:DonutChartElement name="ov-donut-chart" class="donut-canvas" />
+                            <ui:Label name="ov-total-machines-val" text="22" class="donut-center-val" />
+                            <ui:Label text="Machines" class="donut-center-sub" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="legend-col">
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch-green" />
+                                    <ui:Label text="Running" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="ov-running-val" text="16" class="legend-count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch-amber" />
+                                    <ui:Label text="Idle" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="ov-idle-val" text="2" class="legend-count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch-red" />
+                                    <ui:Label text="Fault" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="ov-fault-val" text="2" class="legend-count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch-gray" />
+                                    <ui:Label text="Offline" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="ov-offline-val" text="2" class="legend-count" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Zone Output Bar Chart -->
+                <ui:VisualElement class="sub-card">
+                    <ui:VisualElement class="sub-card-header">
+                        <ui:Label text="Zone Output (pcs/hr)" class="sub-card-title" />
+                    </ui:VisualElement>
+                    <twin:BarChartElement name="ov-bar-chart" class="bar-chart-canvas" />
+                    <ui:VisualElement class="bar-labels-row">
+                        <ui:Label text="Assembly" class="axis-label" />
+                        <ui:Label text="Packaging" class="axis-label" />
+                        <ui:Label text="Inspection" class="axis-label" />
+                        <ui:Label text="Storage" class="axis-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Facility Occupancy, Environmental Sensors & Live Weather -->
+                <ui:VisualElement class="sub-card sub-card-last">
+                    <ui:VisualElement class="sub-card-header">
+                        <ui:Label name="ov-footfall-val" text="148 staff" class="sub-card-title" />
+                        <ui:Label name="ov-occupancy-val" text="76% occupied" class="sub-card-meta" />
+                    </ui:VisualElement>
+                    <ui:Label name="ov-env-stats" text="Indoor: 23.5 °C  |  48% RH  |  410 ppm CO2" class="env-stats-row" />
+                    <ui:VisualElement class="weather-row">
+                        <ui:VisualElement class="weather-left">
+                            <ui:Label name="ov-weather-icon" text="*" class="weather-icon" />
+                            <ui:Label name="ov-weather-temp" text="-- °C" class="weather-temp" />
+                        </ui:VisualElement>
+                        <ui:Label name="ov-weather-details" text="Fetching weather..." class="weather-meta" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Zone Inspection Panel (Right, hidden until Zone selected) -->
+            <ui:VisualElement name="zone-panel" class="dashboard-panel zone-panel-hidden">
+                <ui:VisualElement class="panel-header">
+                    <ui:VisualElement class="panel-title-row">
+                        <ui:VisualElement class="icon-md icon-robot" />
+                        <ui:VisualElement class="status-dot" />
+                        <ui:Label name="zone-title" text="Assembly Zone" class="panel-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="btn-close-zone" text="✕" class="close-btn" />
+                </ui:VisualElement>
+
+                <!-- Zone Machine Counts -->
+                <ui:VisualElement class="kpi-strip">
+                    <ui:VisualElement class="kpi-cell">
+                        <ui:Label name="zn-machines-val" text="16" class="kpi-value" />
+                        <ui:Label text="Machines" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-cell">
+                        <ui:Label name="zn-running-val" text="14" class="kpi-value text-green" />
+                        <ui:Label text="Running" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-cell">
+                        <ui:Label name="zn-idle-val" text="2" class="kpi-value text-amber" />
+                        <ui:Label text="Idle" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-cell kpi-cell-last">
+                        <ui:Label name="zn-fault-val" text="0" class="kpi-value text-red" />
+                        <ui:Label text="Fault" class="kpi-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Production Rate + Sparkline -->
+                <ui:VisualElement class="sub-card">
+                    <ui:VisualElement class="rate-row">
+                        <ui:VisualElement class="rate-left">
+                            <ui:VisualElement class="icon-lg icon-box" style="margin-right: 10px;" />
+                            <ui:VisualElement>
+                                <ui:Label text="Production Rate" class="sub-card-meta" />
+                                <ui:VisualElement class="hud-left">
+                                    <ui:Label name="zn-rate-val" text="1,150 pcs/hr" class="rate-value" />
+                                    <ui:Label name="zn-delta-val" text="+3.8%" class="rate-delta" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <twin:LineChartElement name="zn-sparkline" class="sparkline-canvas" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Sensors Grid -->
+                <ui:VisualElement class="sensor-grid">
+                    <ui:VisualElement class="sensor-card">
+                        <ui:VisualElement class="sensor-header">
+                            <ui:VisualElement class="icon-sm icon-thermometer" />
+                            <ui:Label text="Temp" class="sensor-label" />
+                        </ui:VisualElement>
+                        <ui:Label name="zn-temp-val" text="28.4 °C" class="sensor-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sensor-card">
+                        <ui:VisualElement class="sensor-header">
+                            <ui:VisualElement class="icon-sm icon-waveform" />
+                            <ui:Label text="Vibration" class="sensor-label" />
+                        </ui:VisualElement>
+                        <ui:Label name="zn-vibration-val" text="0.12 mm/s" class="sensor-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sensor-card sensor-card-last">
+                        <ui:VisualElement class="sensor-header">
+                            <ui:VisualElement class="icon-sm icon-bolt" />
+                            <ui:Label text="Power" class="sensor-label" />
+                        </ui:VisualElement>
+                        <ui:Label name="zn-power-val" text="6.8 kW" class="sensor-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Occupancy Slider & Peak Hours -->
+                <ui:VisualElement class="sub-card">
+                    <ui:VisualElement class="sub-card-header">
+                        <ui:Label text="Zone Occupancy" class="sub-card-title" />
+                        <ui:Label name="zn-occupancy-val" text="78%" class="sub-card-meta" />
+                    </ui:VisualElement>
+                    <ui:Slider name="zn-occupancy-slider" low-value="0" high-value="100" value="78" class="occupancy-slider" />
+                    <ui:Label name="zn-peak-hours-val" text="Peak: 10:00 - 14:00" class="sub-card-meta" style="margin-top: 6px;" />
+                </ui:VisualElement>
+
+                <!-- Output Trend -->
+                <ui:VisualElement class="sub-card sub-card-last">
+                    <ui:VisualElement class="sub-card-header">
+                        <ui:VisualElement class="sub-card-title-row">
+                            <ui:VisualElement class="icon-sm icon-barchart" style="margin-right: 6px;" />
+                            <ui:Label text="Output Trend" class="sub-card-title" />
+                        </ui:VisualElement>
+                        <ui:Label text="Last 1 Hour" class="sub-card-meta" />
+                    </ui:VisualElement>
+                    <twin:LineChartElement name="zn-trend-chart" class="trend-canvas" />
+                    <ui:VisualElement class="bar-labels-row">
+                        <ui:Label text="11:00" class="axis-label" />
+                        <ui:Label text="11:20" class="axis-label" />
+                        <ui:Label text="11:40" class="axis-label" />
+                        <ui:Label text="12:00" class="axis-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Bottom HUD Navigation -->
+        <ui:VisualElement class="bottom-hud">
+            <ui:VisualElement class="nav-group">
+                <ui:Label text="ZONES:" class="nav-group-label" />
+                <ui:VisualElement name="zone-nav-list" class="nav-group" />
+            </ui:VisualElement>
+            <ui:VisualElement class="nav-group">
+                <ui:Label text="CCTV:" class="nav-group-label" />
+                <ui:VisualElement name="cctv-nav-list" class="nav-group" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

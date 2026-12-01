@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f77131b7b3909040b6c0703c8b86e44, type: 3}
+  m_Name: AssemblyZone
+  m_EditorClassIdentifier: Assembly-CSharp::FactoryDigitalTwin.Data.ZoneDefinitionSO
+  zoneId: assembly
+  displayName: Assembly Zone
+  worldFocusPoint: {x: -1, y: 1.5, z: 5}
+  focusDistance: 22
+  defaultAngle:
+    pitch: 42
+    yaw: -25
+  totalMachines: 16
+  runningMachines: 14
+  idleMachines: 2
+  faultMachines: 0
+  productionRatePcsHr: 1150
+  productionDeltaPercent: 3.8
+  temperatureC: 28.4
+  vibrationMmS: 0.12
+  powerKw: 6.8
+  occupancyPercent: 78
+  peakHours: 10:00 - 14:00
+  outputTrend:
+  - 620
+  - 760
+  - 830
+  - 910
+  - 970
+  - 1060
+  - 1150
+  trendLabels:
+  - 11:00
+  - 11:10
+  - 11:20
+  - 11:30
+  - 11:40
+  - 11:50
+  - 12:00
