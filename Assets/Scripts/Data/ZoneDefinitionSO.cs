@@ -32,5 +32,8 @@ namespace FactoryDigitalTwin.Data
         [Header("Output Trend (7 points)")]
         public float[] outputTrend = { 620f, 760f, 830f, 910f, 970f, 1060f, 1150f };
         public string[] trendLabels = { "11:00", "11:10", "11:20", "11:30", "11:40", "11:50", "12:00" };
+
+        [Header("Occupancy / Footfall Trend (7 points, 0-100%)")]
+        public float[] occupancyTrend = { 48f, 56f, 68f, 78f, 74f, 65f, 58f };
     }
 }

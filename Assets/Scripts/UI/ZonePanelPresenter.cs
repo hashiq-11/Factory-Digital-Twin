@@ -31,9 +31,12 @@ namespace FactoryDigitalTwin.UI
         private readonly Label _occupancyVal;
         private readonly Slider _occupancySlider;
         private readonly Label _peakHoursVal;
+        private readonly Label _trendTitle;
+        private readonly Button _trendModeBtn;
         private readonly LineChartElement _trendChart;
 
         private ZoneDefinitionSO _activeZone;
+        private bool _showOccupancyTrend;
 
         public ZonePanelPresenter(VisualElement root, Action onCloseRequested)
         {
@@ -62,7 +65,18 @@ namespace FactoryDigitalTwin.UI
             _occupancyVal = root.Q<Label>("zn-occupancy-val");
             _occupancySlider = root.Q<Slider>("zn-occupancy-slider");
             _peakHoursVal = root.Q<Label>("zn-peak-hours-val");
+            _trendTitle = root.Q<Label>("zn-trend-title");
+            _trendModeBtn = root.Q<Button>("btn-zn-trend-mode");
             _trendChart = root.Q<LineChartElement>("zn-trend-chart");
+
+            if (_trendModeBtn != null)
+            {
+                _trendModeBtn.clicked += () =>
+                {
+                    _showOccupancyTrend = !_showOccupancyTrend;
+                    RefreshTrendChart();
+                };
+            }
 
             if (_occupancySlider != null)
             {
@@ -118,7 +132,25 @@ namespace FactoryDigitalTwin.UI
             TwinUiHelpers.SetText(_occupancyVal, $"{zone.occupancyPercent}%");
             _occupancySlider?.SetValueWithoutNotify(zone.occupancyPercent);
             TwinUiHelpers.SetText(_peakHoursVal, $"Peak: {zone.peakHours}");
-            _trendChart?.SetData(zone.outputTrend, 1250f, showNodes: true);
+            RefreshTrendChart();
+        }
+
+        private void RefreshTrendChart()
+        {
+            if (_activeZone == null) return;
+
+            if (_showOccupancyTrend)
+            {
+                TwinUiHelpers.SetText(_trendTitle, "Occupancy Trend (%)");
+                if (_trendModeBtn != null) _trendModeBtn.text = "Output";
+                _trendChart?.SetData(_activeZone.occupancyTrend, 100f, showNodes: true);
+            }
+            else
+            {
+                TwinUiHelpers.SetText(_trendTitle, "Output Trend");
+                if (_trendModeBtn != null) _trendModeBtn.text = "Occupancy";
+                _trendChart?.SetData(_activeZone.outputTrend, 1250f, showNodes: true);
+            }
         }
     }
 }

@@ -232,14 +232,17 @@
                     <ui:Label name="zn-peak-hours-val" text="Peak: 10:00 - 14:00" class="sub-card-meta" style="margin-top: 6px;" />
                 </ui:VisualElement>
 
-                <!-- Output Trend -->
+                <!-- Output / Occupancy Trend -->
                 <ui:VisualElement class="sub-card sub-card-last">
                     <ui:VisualElement class="sub-card-header">
                         <ui:VisualElement class="sub-card-title-row">
                             <ui:VisualElement class="icon-sm icon-barchart" style="margin-right: 6px;" />
-                            <ui:Label text="Output Trend" class="sub-card-title" />
+                            <ui:Label name="zn-trend-title" text="Output Trend" class="sub-card-title" />
                         </ui:VisualElement>
-                        <ui:Label text="Last 1 Hour" class="sub-card-meta" />
+                        <ui:VisualElement class="hud-right">
+                            <ui:Button name="btn-zn-trend-mode" text="Occupancy" class="trend-toggle-btn" />
+                            <ui:Label text="Last 1 Hour" class="sub-card-meta" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <twin:LineChartElement name="zn-trend-chart" class="trend-canvas" />
                     <ui:VisualElement class="bar-labels-row">

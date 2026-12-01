@@ -519,6 +519,24 @@
     width: 100%;
 }
 
+.trend-toggle-btn {
+    background-color: var(--bg-panel);
+    color: var(--accent-blue);
+    border-color: rgba(61, 157, 246, 0.45);
+    border-width: 1px;
+    border-radius: 10px;
+    padding: 2px 9px;
+    margin-right: 8px;
+    font-size: 11.5px;
+    -unity-font-style: bold;
+    transition-duration: 0.15s;
+}
+
+.trend-toggle-btn:hover {
+    background-color: #24384E;
+    border-color: var(--accent-blue);
+}
+
 /* Bottom Bar */
 .bottom-hud {
     flex-direction: row;
